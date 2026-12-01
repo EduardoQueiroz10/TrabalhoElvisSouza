@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="icon" type="image/png" href="../../../assets/img/icone.png">
+<link rel="apple-touch-icon" href="../../../assets/img/icone-apple.png">
+<title>TasKids | Painel</title>
+<link rel="stylesheet" href="../../../assets/estilo.css">
+<main id="pagina" hidden>
+  <p class="suave" id="resumo"></p>
+  <section>
+    <h2>📢 Enviar um aviso</h2>
+    <p class="suave">Um recado para a criança ver ao abrir o site, sem moedas no meio. Ela toca em "Entendi" e você vê que foi lido.</p>
+    <form class="formulario" id="f-aviso">
+      <label>Para quem <select name="crianca" required></select></label>
+      <label class="largo">Aviso <input name="texto" required maxlength="300" placeholder="Fui na casa da vovó, volto em 2 horas. O almoço está na geladeira."></label>
+      <div class="largo emojis" id="avisos-rapidos" role="group" aria-label="Avisos rápidos"></div>
+      <div class="acoes"><button class="primario">Enviar aviso</button></div>
+    </form>
+    <div class="lista" id="avisos-enviados"></div>
+  </section>
+  <section><h2>Tarefas concluídas nos últimos 7 dias</h2><div id="grafico"></div></section>
+  <section id="criancas" hidden><h2>Cada criança na semana</h2><div class="lista" id="por-crianca"></div></section>
+  <section class="colunas">
+    <div><h2>Em andamento</h2><div class="lista" id="andamento"></div></div>
+    <div><h2>Próximas com prazo</h2><div class="lista" id="proximas"></div></div>
+  </section>
+  <section><h2>Atividade recente</h2><div class="lista" id="atividades"></div></section>
+</main>
+<script type="module" src="painel.js"></script>

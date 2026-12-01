@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="icon" type="image/png" href="assets/img/icone.png">
+<link rel="apple-touch-icon" href="assets/img/icone-apple.png">
+<title>TasKids</title>
+<script type="module">
+  import { sessao, ir, inicio } from './assets/js/base.js';
+  location.replace(sessao.usuario ? inicio(sessao.usuario.papel) : ir('login'));
+</script>

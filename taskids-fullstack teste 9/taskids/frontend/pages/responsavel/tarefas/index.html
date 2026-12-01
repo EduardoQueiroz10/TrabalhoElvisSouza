@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="icon" type="image/png" href="../../../assets/img/icone.png">
+<link rel="apple-touch-icon" href="../../../assets/img/icone-apple.png">
+<title>TasKids | Tarefas</title>
+<link rel="stylesheet" href="../../../assets/estilo.css">
+<main id="pagina" hidden>
+  <section>
+    <h2>Nova tarefa</h2>
+    <form class="formulario" id="f-tarefa">
+      <label>Título <input name="titulo" required minlength="2" maxlength="100" placeholder="Arrumar a cama"></label>
+      <label>Para quem <select name="crianca" required></select></label>
+      <label>Moedas <input name="pontos" type="number" min="1" max="1000" value="10" required></label>
+      <label>Repetir
+        <select name="repetir">
+          <option value="">Não repete</option>
+          <option value="todos">Todo dia</option>
+          <option value="uteis">Segunda a sexta</option>
+          <option value="fim">Fim de semana</option>
+          <option value="escolher">Escolher os dias...</option>
+        </select>
+      </label>
+      <div class="largo dias" id="dias" hidden></div>
+      <label>Prazo (opcional) <input name="prazo" type="date"></label>
+      <label>Emoji <input name="emoji" maxlength="8" placeholder="🎯" aria-describedby="dica-emoji"></label>
+      <div class="largo emojis" id="emojis" role="group" aria-label="Escolher emoji"></div>
+      <p class="largo suave" id="dica-emoji">A criança reconhece a missão pelo desenho, mesmo sem ler. Sugerimos um emoji pelo título; troque se quiser.</p>
+      <label class="largo">Detalhes (opcional) <input name="descricao" maxlength="500"></label>
+      <div class="acoes"><button class="primario">Adicionar tarefa</button></div>
+    </form>
+  </section>
+  <section>
+    <details id="det-grupos">
+      <summary><h2>🧩 Grupo de tarefas</h2></summary>
+      <p class="suave">Junte várias tarefas num grupo. A criança só ganha as moedas quando terminar <strong>tudo</strong> o que está no grupo (e você aprovar). Ela vê o grupo como uma lista para ir marcando.</p>
+      <form class="formulario" id="f-grupo">
+        <label>Nome do grupo <input name="titulo" required minlength="2" maxlength="60" placeholder="Rotina da noite"></label>
+        <label>Para quem <select name="crianca" required></select></label>
+        <label>Emoji <input name="emoji" maxlength="8" placeholder="🌙"></label>
+        <label>Repetir
+          <select name="repetir">
+            <option value="">Só desta vez</option>
+            <option value="todos">Todo dia</option>
+            <option value="uteis">Segunda a sexta</option>
+            <option value="fim">Fim de semana</option>
+            <option value="escolher">Escolher os dias...</option>
+          </select>
+        </label>
+        <div class="largo dias" id="g-dias" hidden></div>
+        <label>Prazo (opcional) <input name="prazo" type="date"></label>
+        <div class="largo">
+          <p class="rotulo-itens" id="rotulo-itens">Tarefas do grupo (título e moedas de cada uma)</p>
+          <div class="itens-grupo" id="g-itens" role="group" aria-labelledby="rotulo-itens"></div>
+          <div class="acoes"><button type="button" id="g-mais" class="pequeno">+ Adicionar outra tarefa</button></div>
+        </div>
+        <p class="largo" id="g-total" aria-live="polite"></p>
+        <div class="acoes"><button class="primario">Criar grupo</button></div>
+      </form>
+    </details>
+  </section>
+  <section id="repeticoes" hidden><h2>Tarefas e grupos que se repetem</h2><div class="lista" id="lista-repeticoes"></div></section>
+  <section id="sec-grupos" hidden><h2>Grupos</h2><div class="lista" id="lista-grupos"></div></section>
+  <section><h2>Tarefas da família</h2><div id="lista"></div></section>
+</main>
+<script type="module" src="tarefas.js"></script>

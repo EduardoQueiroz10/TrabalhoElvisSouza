@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="icon" type="image/png" href="../../assets/img/icone.png">
+<link rel="apple-touch-icon" href="../../assets/img/icone-apple.png">
+<title>TasKids | Entrar</title>
+<link rel="stylesheet" href="../../assets/estilo.css">
+<main class="caixa">
+  <h1 class="marca"><img class="logo" src="../../assets/img/logo.png" alt="">TasKids</h1>
+  <p class="suave">Entre com seu e-mail e senha.</p>
+  <form>
+    <label>E-mail <input name="email" type="email" autocomplete="username" required></label>
+    <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
+    <button class="primario">Entrar</button>
+  </form>
+  <p><a href="../recuperar/">Esqueci minha senha</a></p>
+  <p class="suave">Crianças e outros membros entram pelo link que o responsável enviou.</p>
+  <p>Primeira vez aqui? <a href="../cadastro/">Criar conta</a></p>
+  <p class="suave"><a href="../privacidade/">Privacidade e dados da família</a></p>
+  <section id="demo" class="demo" hidden>
+    <h2>🎬 Modo demonstração</h2>
+    <p class="suave">Dados de exemplo para apresentar o sistema. Reiniciar apaga tudo e recria a família Silva.</p>
+    <div class="acoes"><button type="button" id="demo-entrar" class="primario">Entrar como Maria (responsável)</button><button type="button" id="demo-reiniciar">Reiniciar os dados</button></div>
+    <div class="acoes" id="demo-links"></div>
+  </section>
+</main>
+<script type="module" src="login.js"></script>

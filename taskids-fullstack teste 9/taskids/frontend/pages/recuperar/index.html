@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="icon" type="image/png" href="../../assets/img/icone.png">
+<link rel="apple-touch-icon" href="../../assets/img/icone-apple.png">
+<title>TasKids | Recuperar senha</title>
+<link rel="stylesheet" href="../../assets/estilo.css">
+<main class="caixa">
+  <h1 class="marca"><img class="logo" src="../../assets/img/logo.png" alt="">TasKids</h1>
+  <h2>Recuperar a senha</h2>
+  <p class="suave">Use o código de recuperação que apareceu quando você criou a conta (ou que você gerou depois em Meu perfil).</p>
+  <form>
+    <label>E-mail <input name="email" type="email" autocomplete="username" required></label>
+    <label>Código de recuperação <input name="codigo" autocomplete="off" required placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="30"></label>
+    <label>Senha nova <input name="nova" type="password" autocomplete="new-password" minlength="8" maxlength="100" required></label>
+    <label>Repita a senha nova <input name="confirma" type="password" autocomplete="new-password" minlength="8" maxlength="100" required></label>
+    <button class="primario">Trocar a senha</button>
+  </form>
+  <p class="suave">Não tem o código? Quem entra por link (crianças e outros responsáveis) pede um link novo a quem criou a conta.</p>
+  <p><a href="../login/">← Voltar para o login</a></p>
+</main>
+<script type="module" src="recuperar.js"></script>

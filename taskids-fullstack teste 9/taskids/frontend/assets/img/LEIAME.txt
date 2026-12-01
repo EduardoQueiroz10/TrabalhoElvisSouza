@@ -1,0 +1,6 @@
+Imagens do TasKids. Para trocar, salve outro arquivo com o mesmo nome:
+  logo.png         logo pequena do topo e das telas de login (fundo transparente)
+  raposa.png       mascote das falas e das janelas (fundo transparente)
+  icone.png        ícone da aba do navegador (quadrado, 64x64)
+  icone-apple.png  ícone quando salvam o site na tela inicial do celular (quadrado, 180x180)
+Se logo.png ou raposa.png sumirem, as telas mostram um emoji de raposa no lugar.

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="icon" type="image/png" href="../../assets/img/icone.png">
+<link rel="apple-touch-icon" href="../../assets/img/icone-apple.png">
+<title>TasKids | Criar conta</title>
+<link rel="stylesheet" href="../../assets/estilo.css">
+<main class="caixa larga">
+  <h1 class="marca"><img class="logo" src="../../assets/img/logo.png" alt="">TasKids</h1>
+  <p class="suave">Cadastre sua família.</p>
+  <form>
+    <h2>Seus dados</h2>
+    <label>Nome completo <input name="nome" autocomplete="name" minlength="2" maxlength="80" required></label>
+    <label>E-mail <input name="email" type="email" autocomplete="email" required></label>
+    <label>Senha (mínimo 8 caracteres) <input name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="100" required></label>
+    <h2>Membros da família</h2>
+    <div id="membros"></div>
+    <button type="button" id="adicionar">Adicionar membro</button>
+    <button class="primario">Criar família</button>
+  </form>
+  <p>Já tem conta? <a href="../login/">Entrar</a></p>
+  <p class="suave"><a href="../privacidade/">Privacidade e dados da família</a></p>
+</main>
+<script type="module" src="cadastro.js"></script>

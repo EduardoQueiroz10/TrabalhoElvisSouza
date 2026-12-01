@@ -1,0 +1,18 @@
+{
+  "name": "taskids",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TasKids: tarefas e recompensas para a família (front-end + back-end)",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "backend": "npm --prefix backend start",
+    "frontend": "npm --prefix frontend start",
+    "seed": "npm --prefix backend run seed",
+    "demo": "npm --prefix backend run demo",
+    "test": "npm --prefix backend test"
+  }
+}

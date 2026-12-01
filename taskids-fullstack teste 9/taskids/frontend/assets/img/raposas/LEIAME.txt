@@ -1,0 +1,11 @@
+Aqui ficam as imagens da raposa em cada nível (PNG com fundo transparente, de preferência quadradas, uns 400 x 400 px).
+Enquanto o arquivo não existir, o site mostra um espaço em branco com o texto "... colocar aqui".
+
+  nivel-2.png   raposa com boné
+  nivel-3.png   raposa com boné e medalha de bronze
+  nivel-4.png   raposa com capelo e medalha de prata
+  nivel-5.png   raposa com coroa
+  nivel-6.png   raposa com coroa, medalha de ouro e brilhos
+
+O nível 1 usa a raposa de sempre (assets/img/raposa.png).
+Para mudar a descrição de um nível (ou o nome do arquivo), edite a lista NIVEIS_RAPOSA em assets/js/raposa-niveis.js.

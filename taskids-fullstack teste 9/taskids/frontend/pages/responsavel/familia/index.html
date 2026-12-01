@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="icon" type="image/png" href="../../../assets/img/icone.png">
+<link rel="apple-touch-icon" href="../../../assets/img/icone-apple.png">
+<title>TasKids | Família</title>
+<link rel="stylesheet" href="../../../assets/estilo.css">
+<main id="pagina" hidden>
+  <div id="link" hidden></div>
+  <section><h2>Membros</h2><div class="lista" id="membros"></div></section>
+  <section>
+    <h2>Adicionar membro</h2>
+    <form class="formulario">
+      <label>Nome <input name="nome" required maxlength="60"></label>
+      <label>Idade <input name="idade" type="number" min="0" max="120" required></label>
+      <label class="check"><input name="adm" type="checkbox"> Também é responsável</label>
+      <div class="acoes"><button class="primario">Adicionar e gerar link</button></div>
+    </form>
+  </section>
+  <section>
+    <h2>Criança que mora em duas casas</h2>
+    <p class="suave">Se a criança também mora com outro responsável (pais separados), cada casa cria a criança na própria família, com as próprias tarefas e moedas. A criança abre os dois links de acesso no mesmo aparelho e troca de casa pelo botão 🏠 no topo da tela. Dê um nome que ela reconheça à família, por exemplo "Casa da mãe", em Meu perfil.</p>
+  </section>
+</main>
+<script type="module" src="familia.js"></script>

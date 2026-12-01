@@ -1,0 +1,8 @@
+{
+  "name": "taskids-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Telas do TasKids (HTML, CSS e JavaScript puros)",
+  "scripts": { "start": "node server.js" }
+}

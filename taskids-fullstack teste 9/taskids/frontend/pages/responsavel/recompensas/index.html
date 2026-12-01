@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="icon" type="image/png" href="../../../assets/img/icone.png">
+<link rel="apple-touch-icon" href="../../../assets/img/icone-apple.png">
+<title>TasKids | Recompensas</title>
+<link rel="stylesheet" href="../../../assets/estilo.css">
+<main id="pagina" hidden>
+  <section>
+    <h2>Nova recompensa</h2>
+    <form class="formulario">
+      <label>Nome <input name="titulo" required minlength="2" maxlength="80" placeholder="Sorvete"></label>
+      <label>Para quem <select name="crianca" required></select></label>
+      <label>Categoria <input name="categoria" maxlength="30" placeholder="Comida"></label>
+      <label>Emoji <input name="emoji" maxlength="8" placeholder="🍦"></label>
+      <label>Custo (moedas) <input name="custo" type="number" min="1" max="100000" value="50" required></label>
+      <div class="acoes"><button class="primario">Adicionar recompensa</button></div>
+    </form>
+  </section>
+  <section><h2>Na loja agora</h2><p class="suave">Quando uma criança resgata um prêmio, ele sai da loja dela. Em "todas as crianças", cada uma resgata uma vez.</p><div class="vales" id="loja"></div></section>
+</main>
+<script type="module" src="recompensas.js"></script>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="icon" type="image/png" href="../../assets/img/icone.png">
+<link rel="apple-touch-icon" href="../../assets/img/icone-apple.png">
+<title>TasKids | Conversa</title>
+<link rel="stylesheet" href="../../assets/estilo.css">
+<main id="pagina" hidden>
+  <p class="suave">Uma conversa só da família: só quem está na família vê e escreve aqui. Sem links, sem fotos e sem pessoas de fora. Ficam guardadas as últimas 500 mensagens.</p>
+  <label class="check" id="controle-pais" hidden><input type="checkbox" id="criancas-escrevem"> As crianças podem escrever</label>
+  <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Mensagens da família"></div>
+  <p class="suave" id="aviso-leitura" hidden>As crianças estão só lendo por enquanto. Um responsável pode liberar a escrita.</p>
+  <form class="chat-envio" id="f-chat">
+    <textarea name="texto" rows="2" maxlength="500" required placeholder="Escreva uma mensagem..." aria-label="Mensagem"></textarea>
+    <button class="primario">Enviar</button>
+  </form>
+</main>
+<script type="module" src="conversa.js"></script>

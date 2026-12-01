@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1b2a5c">
+<link rel="icon" type="image/png" href="../../assets/img/icone.png">
+<link rel="apple-touch-icon" href="../../assets/img/icone-apple.png">
+<title>TasKids | Meu perfil</title>
+<link rel="stylesheet" href="../../assets/estilo.css">
+<main id="pagina" hidden>
+  <section>
+    <h2>Foto, bichinho e nome</h2>
+    <p class="suave">A foto ou o bichinho é salvo assim que você escolhe. O nome só muda quando você aperta Salvar.</p>
+    <form class="formulario" id="f-perfil">
+      <div class="foto largo">
+        <span id="previa"></span>
+        <div class="acoes">
+          <button type="button" id="escolher">Escolher foto</button>
+          <button type="button" id="remover" class="texto">Usar só a inicial</button>
+        </div>
+        <input type="file" id="arquivo" accept="image/*" hidden>
+      </div>
+      <div class="largo">
+        <p class="suave" id="rotulo-bichinhos">Ou escolha um bichinho (sem foto, mais privacidade):</p>
+        <div class="avatares" id="avatares" role="group" aria-labelledby="rotulo-bichinhos"></div>
+      </div>
+      <label class="largo">Nome <input name="nome" required minlength="2" maxlength="80"></label>
+      <div class="acoes"><button class="primario">Salvar</button></div>
+    </form>
+  </section>
+  <section id="familia" hidden>
+    <h2>Família</h2>
+    <form class="formulario" id="f-familia">
+      <label class="largo">Nome da família <input name="nome" required minlength="2" maxlength="60"></label>
+      <div class="acoes"><button class="primario">Salvar</button></div>
+    </form>
+  </section>
+  <section id="casas" hidden>
+    <h2>Minhas casas</h2>
+    <p class="suave">Quem mora em duas casas (pais separados) tem uma conta em cada família, com as próprias missões e moedas. Peça a cada responsável um link de acesso, abra os dois neste aparelho e troque de casa pelo 🏠 no topo da tela.</p>
+    <div class="lista" id="lista-casas"></div>
+  </section>
+  <section id="voz" hidden>
+    <h2>Voz de leitura</h2>
+    <p class="suave">É a voz que lê as missões e os recados em voz alta. "Automática" escolhe a voz feminina mais natural que o aparelho tiver.</p>
+    <div class="formulario">
+      <label class="largo">Voz <select id="voz-select"></select></label>
+      <div class="acoes"><button type="button" id="voz-ouvir">🔊 Ouvir um exemplo</button></div>
+    </div>
+  </section>
+  <section id="aviso-navegador" hidden>
+    <h2>Avisos neste aparelho</h2>
+    <p class="suave">Com o site aberto (mesmo em outra aba), o navegador avisa quando chega tarefa para aprovar ou pedido de prêmio.</p>
+    <div class="acoes"><button type="button" id="ativar-avisos">Ativar avisos</button><span class="suave" id="estado-avisos"></span></div>
+  </section>
+  <section id="pin" hidden>
+    <h2>PIN da área dos pais</h2>
+    <p class="suave">Se a criança usa o mesmo aparelho, o PIN (4 a 6 números) tranca a área dos pais depois de 15 minutos sem uso, ou na hora em que você aperta 🔒 no topo.</p>
+    <form class="formulario" id="f-pin">
+      <label id="rotulo-pin-atual" hidden>PIN atual (ou sua senha, se esqueceu o PIN) <input name="atual" type="password" autocomplete="off" maxlength="100"></label>
+      <label>Novo PIN <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" required autocomplete="off"></label>
+      <div class="acoes"><button type="button" id="remover-pin" class="perigo" hidden>Remover PIN</button><button class="primario">Salvar PIN</button></div>
+    </form>
+  </section>
+  <section id="recuperacao" hidden>
+    <h2>Código de recuperação</h2>
+    <p class="suave">Se você esquecer a senha, este código deixa criar outra. Cada código vale uma vez, e gerar um novo cancela o anterior.</p>
+    <form class="formulario" id="f-codigo">
+      <label class="largo">Sua senha, para confirmar <input name="senha" type="password" autocomplete="current-password" required></label>
+      <div class="acoes"><button class="primario">Gerar novo código</button></div>
+    </form>
+    <div id="codigo-novo"></div>
+  </section>
+  <section>
+    <h2>Senha</h2>
+    <form class="formulario" id="f-senha">
+      <label class="largo">Senha atual <input name="atual" type="password" autocomplete="current-password" required></label>
+      <label>Nova senha (mínimo 8) <input name="nova" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Repita a nova senha <input name="confirma" type="password" autocomplete="new-password" minlength="8" required></label>
+      <div class="acoes"><button class="primario">Alterar senha</button></div>
+    </form>
+    <p class="suave" id="sem-senha" hidden>Você entra por link de acesso, então não tem senha. Se perder o link, peça um novo ao responsável.</p>
+  </section>
+  <section id="risco" hidden>
+    <h2>Apagar os dados da família</h2>
+    <p class="suave">Remove a família, as crianças, as tarefas, as recompensas e as moedas. Não dá para desfazer.</p>
+    <form class="formulario" id="f-apagar">
+      <label class="largo">Sua senha, para confirmar <input name="senha" type="password" autocomplete="current-password" required></label>
+      <div class="acoes"><button class="perigo">Apagar tudo</button></div>
+    </form>
+  </section>
+  <p class="suave"><a href="../privacidade/">Como o TasKids cuida dos dados da família</a></p>
+</main>
+<script type="module" src="perfil.js"></script>
