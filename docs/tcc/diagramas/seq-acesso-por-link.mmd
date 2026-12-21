@@ -1,0 +1,20 @@
+sequenceDiagram
+  autonumber
+  actor R as Responsável
+  actor C as Criança
+  participant N as Navegador
+  participant A as API
+  participant B as Banco (SQLite)
+  R->>N: adiciona a criança em Família
+  N->>A: POST /api/familia/membros
+  A->>A: gera um token aleatório
+  A->>B: guarda só o hash do token (acesso_token_hash)
+  A-->>N: o link com o token, mostrado uma única vez
+  R-->>C: envia o link
+  C->>N: abre o link
+  N->>A: POST /api/auth/acesso { token }
+  A->>B: procura a pessoa pelo hash do token
+  A->>B: cria a sessão (guarda o hash do token da sessão)
+  A-->>N: token de sessão, pessoa e família
+  N->>N: guarda a sessão e a lista de casas da criança
+  N-->>C: abre a tela de missões

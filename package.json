@@ -1,0 +1,24 @@
+{
+  "name": "taskids",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TasKids: tarefas e recompensas para a família (front-end + back-end)",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "instalar": "npm --prefix frontend install",
+    "dev": "node scripts/dev.js",
+    "build": "npm --prefix frontend install --include=dev && npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "docker": "docker compose up --build",
+    "backend": "npm --prefix backend start",
+    "frontend": "npm --prefix frontend run dev",
+    "backup:verificar": "node --no-warnings --env-file-if-exists=backend/.env scripts/verificar-backup.js",
+    "seed": "npm --prefix backend run seed",
+    "demo": "npm --prefix backend run demo",
+    "docs": "node --no-warnings scripts/gerar-docs.js",
+    "test": "npm --prefix backend test && npm --prefix frontend test"
+  }
+}

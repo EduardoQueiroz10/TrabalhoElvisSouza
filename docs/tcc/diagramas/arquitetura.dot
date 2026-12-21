@@ -1,0 +1,24 @@
+digraph arquitetura {
+  rankdir=LR; compound=true; nodesep=0.35; ranksep=0.9; fontname="DejaVu Sans"; bgcolor="white";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#f4f4f8", color="#8888aa"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#555555"];
+
+  subgraph cluster_nav { label="Navegador (celular ou computador)"; style="rounded"; color="#4466aa"; fontsize=12;
+    paginas [label="Páginas HTML + CSS\n(responsável, criança, conversa,\nlogin, cadastro, perfil)", fillcolor="#dbe8ff"];
+    js [label="JavaScript (módulos ES, sem framework)\napi.js · layout.js · ui.js · voz.js · som.js", fillcolor="#dbe8ff"];
+    sw [label="Service worker + manifesto\n(site instalável)", fillcolor="#dbe8ff"];
+    arm [label="Armazenamento do navegador\nsessão e casas da criança", fillcolor="#dbe8ff", shape=cylinder];
+    paginas -> js [dir=both, arrowsize=0.6]; js -> arm [dir=both, arrowsize=0.6]; paginas -> sw [style=dashed, arrowsize=0.6];
+  }
+  subgraph cluster_api { label="Servidor: API em Node.js (sem dependências externas)"; style="rounded"; color="#339966"; fontsize=12;
+    mid [label="Camada HTTP\nCORS · cabeçalhos de segurança · limite de corpo\nrouter · autenticar · exigirPapel (PIN)", fillcolor="#d8f2e3"];
+    mods [label="Módulos de negócio\nauth · familia · tarefas · grupos\nrecompensas · mensagens · progresso · demo", fillcolor="#d8f2e3"];
+    est [label="Entrega do site\n(pasta frontend)", fillcolor="#d8f2e3"];
+    mid -> mods; mid -> est [style=dashed];
+  }
+  bd [label="SQLite (node:sqlite)\narquivo único\n11 tabelas · migrações versionadas", shape=cylinder, fillcolor="#ffe9c7", color="#cc9944"];
+
+  js -> mid [label="HTTP + JSON\n(fetch, token no cabeçalho)", lhead=cluster_api];
+  est -> paginas [label="HTML, CSS, JS,\nimagens", style=dashed, constraint=false];
+  mods -> bd [label="SQL"];
+}

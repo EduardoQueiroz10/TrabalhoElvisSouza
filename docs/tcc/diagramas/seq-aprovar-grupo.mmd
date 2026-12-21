@@ -1,0 +1,29 @@
+sequenceDiagram
+  autonumber
+  actor R as Responsável
+  participant N as Navegador
+  participant A as API
+  participant B as Banco (SQLite)
+  actor C as Criança
+  R->>N: toca em "Aprovar 3 tarefas" do grupo
+  N->>A: POST /api/grupos/:id/aprovar (token)
+  A->>A: confere a sessão e o papel (PIN, se estiver trancado)
+  A->>B: busca as tarefas do grupo com status "aguardando"
+  loop cada tarefa esperando
+    A->>B: tarefa vira "aprovada" e a foto-prova é apagada
+    A->>B: o grupo já tem todas as tarefas aprovadas e ainda não foi pago?
+    opt sim, esta era a última
+      A->>B: lançamento com a soma das moedas e grupos.pago_em
+    end
+    A->>B: sequência de dias seguidos chegou a 3 ou 7?
+    opt marco novo
+      A->>B: lançamento de bônus (uma vez por sequência)
+    end
+  end
+  A-->>N: { aprovadas, bonus, grupo: { titulo, moedas } }
+  N-->>R: aviso "terminou o grupo e ganhou N moedas"
+  loop a cada 20 segundos
+    C->>A: GET /api/resumo
+    A-->>C: saldo maior que o último visto
+  end
+  Note over C: a criança vê a chuva de emojis e o aviso das moedas

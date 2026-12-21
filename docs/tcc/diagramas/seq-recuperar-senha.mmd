@@ -1,0 +1,18 @@
+sequenceDiagram
+  autonumber
+  actor R as Responsável
+  participant N as Navegador
+  participant A as API
+  participant B as Banco (SQLite)
+  Note over R,B: No cadastro, a API gerou o código e guardou só o hash (recuperacao_hash)
+  R->>N: informa e-mail, código e senha nova
+  N->>A: POST /api/auth/recuperar
+  A->>A: limite de tentativas por IP e e-mail
+  A->>B: compara o hash do código digitado com o guardado
+  alt código incorreto
+    A-->>N: 400 "e-mail ou código incorretos"
+  else código correto
+    A->>B: troca a senha, gera outro código e apaga todas as sessões da pessoa
+    A-->>N: { codigoRecuperacao } novo, mostrado uma vez
+    N-->>R: pede para guardar o novo código e entrar
+  end

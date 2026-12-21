@@ -1,0 +1,40 @@
+name: TasKidsTempo
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  TasKidsTempo:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    entitlements:
+      path: App/TasKids.entitlements
+    info:
+      path: App/Info.plist
+      properties:
+        NSLocationWhenInUseUsageDescription: Compartilhe sua localização com os responsáveis durante uma sessão iniciada neste aparelho.
+        UIBackgroundModes: [location]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.com.taskids.tempo.ios
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: TasKids Tempo
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - target: Relatorio
+  Relatorio:
+    type: app-extension
+    platform: iOS
+    sources: [Report, Shared]
+    entitlements:
+      path: Report/Relatorio.entitlements
+    info:
+      path: Report/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivityui.report-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.com.taskids.tempo.ios.relatorio
+        SWIFT_VERSION: "5.0"
+        SKIP_INSTALL: YES

@@ -1,0 +1,22 @@
+sequenceDiagram
+  autonumber
+  actor P as Pessoa no aparelho
+  participant N as Navegador
+  participant A as API
+  participant B as Banco (SQLite)
+  P->>N: faz algo na área dos pais
+  N->>A: requisição que exige o papel de responsável
+  A->>B: a pessoa tem PIN e sessoes.pin_ate já passou?
+  alt área trancada
+    A-->>N: 423 "Digite o PIN"
+    N-->>P: janela do PIN (não fecha sozinha)
+    P->>N: digita o PIN
+    N->>A: POST /api/auth/pin/validar
+    A->>A: compara com o hash (scrypt) e limita a 5 erros
+    A->>B: pin_ate = agora + 15 minutos
+    A-->>N: ok
+    N->>A: repete a requisição original
+  else destravada
+    A->>B: renova pin_ate (mais 15 minutos de uso)
+  end
+  A-->>N: resposta normal

@@ -1,0 +1,14 @@
+stateDiagram-v2
+  direction LR
+  [*] --> pendente: responsável cria\n(ou a repetição cria)
+  pendente --> aguardando: criança toca em "Terminei"\n(foto opcional)
+  aguardando --> aprovada: responsável aprova
+  aguardando --> negada: responsável nega, com recado
+  negada --> aguardando: criança refaz e envia de novo
+  aprovada --> [*]
+  note right of aprovada
+    Tarefa solta: paga as moedas na hora.
+    Tarefa de grupo: não paga sozinha.
+    O grupo paga a soma quando a última
+    tarefa dele é aprovada.
+  end note

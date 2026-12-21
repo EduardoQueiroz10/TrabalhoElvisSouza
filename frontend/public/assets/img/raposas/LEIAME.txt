@@ -1,0 +1,27 @@
+Aqui ficam as imagens da raposa em cada nível (PNG com fundo transparente, de preferência quadradas, uns 400 x 400 px).
+Enquanto o arquivo não existir, o site mostra um espaço em branco com o texto "... colocar aqui".
+
+  nivel-2.png   raposa com boné
+  nivel-3.png   raposa com boné e medalha de bronze
+  nivel-4.png   raposa com capelo e medalha de prata
+  nivel-5.png   raposa com coroa
+  nivel-6.png   raposa com coroa, medalha de ouro e brilhos
+
+O nível 1 usa a raposa de sempre (public/assets/img/raposa.png).
+Para mudar a descrição de um nível (ou o nome do arquivo), edite a lista NIVEIS_RAPOSA em src/lib/niveis.js.
+
+PARA A RAPOSA FALAR DE VERDADE (opcional)
+Quando alguém toca no botão de voz (🔊), a raposa da tela balança no ritmo da fala. Se você desenhar mais dois quadros de cada raposa,
+ela passa a mexer a boca e a piscar sozinha:
+
+  <nome>-boca.png        a mesma raposa com a boca aberta
+  <nome>-piscando.png    a mesma raposa com os olhos fechados
+
+Exemplos:
+  assets/img/raposa-boca.png e assets/img/raposa-piscando.png         (nível 1, ao lado de raposa.png)
+  assets/img/raposas/nivel-3-boca.png e nivel-3-piscando.png          (nível 3, ao lado de nivel-3.png)
+
+Cada quadro precisa ter o mesmo tamanho e a mesma posição da imagem normal: só a boca ou os olhos mudam.
+Nenhum é obrigatório. O que faltar é ignorado: sem o quadro da boca ela balança; sem o dos olhos, não pisca.
+Dica: a raposa de hoje segura uma moeda na boca. Para a boca abrir, o desenho precisa de outra pose (a moeda na mão, por exemplo).
+O comportamento está em assets/js/raposa-fala.js.

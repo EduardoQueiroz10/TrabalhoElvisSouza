@@ -1,0 +1,29 @@
+# Receita para publicar o TasKids na Render (Dashboard > New > Blueprint). Veja docs/PUBLICAR.md.
+# O disco guarda o banco SQLite; sem ele as contas somem a cada reinício. Disco só existe em serviço pago.
+services:
+  - type: web
+    name: taskids
+    runtime: node
+    plan: starter
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/saude
+    disk:
+      name: dados
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DB_PATH
+        value: /var/data/taskids.db
+      - key: FUSO_MINUTOS
+        value: "-180"
+      - key: FRONTEND_URL # o endereço do serviço, ex.: https://taskids.onrender.com (sem barra no fim)
+        sync: false
+      - key: ADMIN_TOKEN # a Render gera um valor; ele aparece em Environment e abre /api/saude/diagnostico
+        generateValue: true
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_REMETENTE
+        sync: false

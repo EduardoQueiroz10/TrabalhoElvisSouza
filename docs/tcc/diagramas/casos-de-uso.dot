@@ -1,0 +1,28 @@
+digraph casos_de_uso {
+  rankdir=LR; splines=true; nodesep=0.25; ranksep=1.6; fontname="DejaVu Sans"; bgcolor="white";
+  node [fontname="DejaVu Sans", fontsize=11]; edge [color="#555555", arrowhead=none];
+
+  resp [label="Responsável\n(mãe, pai ou outro\nresponsável)", shape=box, style="filled,rounded", fillcolor="#dbe8ff", width=1.6, height=0.9, fontsize=12];
+  cria [label="Criança", shape=box, style="filled,rounded", fillcolor="#ffe9c7", width=1.6, height=0.9, fontsize=12];
+
+  node [shape=ellipse, style=filled, fillcolor="#f4f4f8", color="#8888aa"];
+  subgraph cluster_conta { label="Conta e acesso"; style="rounded,dashed"; color="#999999"; fontsize=12;
+    uc01 [label="UC01 Cadastrar a família"]; uc02 [label="UC02 Entrar com e-mail e senha"]; uc03 [label="UC03 Entrar por link de acesso"];
+    uc04 [label="UC04 Recuperar a senha"]; uc05 [label="UC05 Proteger com PIN"]; uc06 [label="UC06 Gerenciar o perfil"];
+    uc07 [label="UC07 Gerenciar os membros"]; uc08 [label="UC08 Trocar de casa"];
+  }
+  subgraph cluster_tarefas { label="Tarefas"; style="rounded,dashed"; color="#999999"; fontsize=12;
+    uc09 [label="UC09 Criar tarefa (e repetir)"]; uc10 [label="UC10 Montar grupo de tarefas"];
+    uc11 [label="UC11 Concluir uma missão"]; uc12 [label="UC12 Aprovar ou negar"];
+  }
+  subgraph cluster_moedas { label="Recompensas e moedas"; style="rounded,dashed"; color="#999999"; fontsize=12;
+    uc13 [label="UC13 Criar recompensa"]; uc14 [label="UC14 Resgatar prêmio e criar meta"]; uc15 [label="UC15 Entregar o prêmio"];
+    uc16 [label="UC16 Dar ou tirar moedas"]; uc17 [label="UC17 Ver o extrato"];
+  }
+  subgraph cluster_com { label="Comunicação e acompanhamento"; style="rounded,dashed"; color="#999999"; fontsize=12;
+    uc18 [label="UC18 Enviar aviso"]; uc19 [label="UC19 Confirmar o aviso"]; uc20 [label="UC20 Conversar no chat da família"];
+    uc21 [label="UC21 Ver painel e gráficos"]; uc22 [label="UC22 Ver nível, medalhas e raposa"]; uc23 [label="UC23 Ouvir a leitura em voz alta"];
+  }
+  resp -> {uc01 uc02 uc03 uc04 uc05 uc06 uc07 uc09 uc10 uc12 uc13 uc15 uc16 uc17 uc18 uc20 uc21};
+  cria -> {uc03 uc06 uc08 uc11 uc14 uc17 uc19 uc20 uc22 uc23};
+}
